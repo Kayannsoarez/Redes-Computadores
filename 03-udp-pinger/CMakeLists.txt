@@ -1,0 +1,7 @@
+add_executable(udp_pinger_server server.cpp)
+target_link_libraries(udp_pinger_server PRIVATE net)
+set_target_properties(udp_pinger_server PROPERTIES OUTPUT_NAME server)
+
+add_executable(udp_pinger_client client.cpp)
+target_link_libraries(udp_pinger_client PRIVATE net)
+set_target_properties(udp_pinger_client PROPERTIES OUTPUT_NAME client)
