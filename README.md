@@ -1,1 +1,29 @@
-# Redes-Computadores
+# Redes de Computadores
+
+Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. Os temas vêm das Programming Assignments do livro *Computer Networking: A Top-Down Approach*, de Kurose e Ross, e o código foi escrito do zero.
+
+| # | Lab | Linguagem | Situação |
+|---|---|---|---|
+| 01 | [Simple Socket](01-simple-socket) | C++ | pronto |
+| 02 | [Web Server](02-web-server) | Python | pronto |
+| 03 | UDP Pinger | C++ | a fazer |
+| 04 | Web Proxy | Python | a fazer |
+| 05 | ICMP Ping | C++ | a fazer |
+| 06 | Traceroute | C++ | a fazer |
+| 07 | Reliable Transport | C++ e Python | a fazer |
+| 08 | Distance-Vector | C++ e Python | a fazer |
+| 09 | RAN Scheduler 5G | Python | a fazer |
+| 10 | Video Streaming | Python | a fazer |
+
+## Como rodar
+
+Os labs em C++ rodam em Linux e precisam de CMake 3.22 e de um compilador com C++20 (GCC 11 ou mais novo):
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+Os programas ficam em `build/<pasta do lab>`.
+
+Os labs em Python precisam do Python 3.10 ou mais novo. O README de cada pasta mostra como rodar.
