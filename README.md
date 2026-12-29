@@ -6,7 +6,7 @@ Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. 
 |---|---|---|---|
 | 01 | [Simple Socket](01-simple-socket) | C++ | pronto |
 | 02 | [Web Server](02-web-server) | Python | pronto |
-| 03 | UDP Pinger | C++ | a fazer |
+| 03 | [UDP Pinger](03-udp-pinger) | C++ | pronto |
 | 04 | Web Proxy | Python | a fazer |
 | 05 | ICMP Ping | C++ | a fazer |
 | 06 | Traceroute | C++ | a fazer |
@@ -25,5 +25,7 @@ cmake --build build
 ```
 
 Os programas ficam em `build/<pasta do lab>`.
+
+A pasta [libs/net](libs/net) tem as funções de socket que os labs em C++ compartilham: `socket` tem a parte comum, `socket_tcp` a do TCP e `socket_udp` a do UDP.
 
 Os labs em Python precisam do Python 3.10 ou mais novo. O README de cada pasta mostra como rodar.
