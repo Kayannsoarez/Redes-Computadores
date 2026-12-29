@@ -1,0 +1,128 @@
+#include "socket.hpp"
+
+#include <algorithm>
+#include <arpa/inet.h>
+#include <cerrno>
+#include <charconv>
+#include <netdb.h>
+#include <stdexcept>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <system_error>
+#include <unistd.h>
+#include <utility>
+
+using namespace std;
+
+Socket::Socket(int fd) : fd_(fd){}
+
+Socket::~Socket(){
+  close();
+}
+
+Socket::Socket(Socket&& other) noexcept : fd_(exchange(other.fd_, -1)){}
+
+Socket& Socket::operator=(Socket&& other) noexcept{
+  if(this!=&other){
+    close();
+    fd_ = exchange(other.fd_, -1);
+  }
+  return *this;
+}
+
+int Socket::fd() const{
+  return fd_;
+}
+
+void Socket::close(){
+  if(fd_!=-1){
+    ::close(fd_);
+    fd_ = -1;
+  }
+}
+
+void throw_error(const char* action){
+  throw system_error(errno, generic_category(), action);
+}
+
+Address resolve(const string& host, uint16_t port){
+  addrinfo hints{};
+  hints.ai_family = AF_INET;
+  hints.ai_socktype = SOCK_STREAM; // evita o mesmo endereço repetido por tipo
+
+  addrinfo* result = nullptr;
+  int status = getaddrinfo(host.c_str(), nullptr, &hints, &result);
+  if(status!=0){
+    throw runtime_error(host + ": " + gai_strerror(status));
+  }
+  Address address = from_system(*reinterpret_cast<sockaddr_in*>(result->ai_addr));
+  freeaddrinfo(result);
+
+  address.port = port;
+  return address;
+}
+
+string to_text(const Address& address){
+  return address.ip + ":" + to_string(address.port);
+}
+
+sockaddr_in to_system(const Address& address){
+  sockaddr_in system{};
+  system.sin_family = AF_INET;
+  system.sin_port = htons(address.port);
+  if(inet_pton(AF_INET, address.ip.c_str(), &system.sin_addr)!=1){
+    throw runtime_error("IP inválido: " + address.ip);
+  }
+  return system;
+}
+
+Address from_system(const sockaddr_in& address){
+  char ip[INET_ADDRSTRLEN];
+  inet_ntop(AF_INET, &address.sin_addr, ip, sizeof(ip));
+  return Address{ip, ntohs(address.sin_port)};
+}
+
+Socket open_socket(int type, int protocol){
+  Socket socket(::socket(AF_INET, type, protocol));
+  if(socket.fd()==-1){
+    throw_error("socket");
+  }
+  return socket;
+}
+
+void bind_port(const Socket& socket, uint16_t port){
+  sockaddr_in address = to_system(Address{"0.0.0.0", port});
+  if(::bind(socket.fd(), reinterpret_cast<sockaddr*>(&address), sizeof(address))==-1){
+    throw_error("bind");
+  }
+}
+
+void set_receive_timeout(const Socket& socket, chrono::microseconds timeout){
+  // Para o sistema, zero quer dizer esperar para sempre
+  timeout = max(timeout, chrono::microseconds(1));
+
+  timeval value{};
+  value.tv_sec = timeout.count()/1000000;
+  value.tv_usec = timeout.count()%1000000;
+  if(setsockopt(socket.fd(), SOL_SOCKET, SO_RCVTIMEO, &value, sizeof(value))==-1){
+    throw_error("setsockopt");
+  }
+}
+
+optional<int> parse_int(string_view text){
+  int value = 0;
+  const char* last = text.data()+text.size();
+  auto [end, error] = from_chars(text.data(), last, value);
+  if(error!=errc() || end!=last){
+    return nullopt;
+  }
+  return value;
+}
+
+optional<uint16_t> parse_port(string_view text, int minimum){
+  optional<int> port = parse_int(text);
+  if(!port || *port<minimum || *port>65535){
+    return nullopt;
+  }
+  return static_cast<uint16_t>(*port);
+}

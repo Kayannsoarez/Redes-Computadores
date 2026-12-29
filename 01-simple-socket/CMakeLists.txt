@@ -1,4 +1,5 @@
-add_library(simple_socket STATIC socket.cpp message.cpp)
+add_library(simple_socket STATIC message.cpp)
+target_link_libraries(simple_socket PUBLIC net)
 
 # Os outros labs também têm server e client, então o nome do alvo leva o do lab
 add_executable(simple_socket_server server.cpp)

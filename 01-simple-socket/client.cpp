@@ -12,7 +12,7 @@
 #include <string>
 
 #include "message.hpp"
-#include "socket.hpp"
+#include "socket_tcp.hpp"
 
 using namespace std;
 
@@ -55,7 +55,7 @@ optional<int> read_number(){
 
 int main(int argc, char* argv[]){
   string host = argc>1 ? argv[1] : "127.0.0.1";
-  optional<int> port = argc>2 ? parse_port(argv[2]) : 5050;
+  optional<uint16_t> port = argc>2 ? parse_port(argv[2], MIN_PORT) : 5050;
 
   if(argc>4 || !port || (argc>3 && string(argv[3]).size()>MAX_NAME)){
     cerr << "Uso: " << argv[0] << " [ip] [porta acima de 5000] [nome]" << endl;
@@ -78,7 +78,7 @@ int main(int argc, char* argv[]){
   }
 
   try{
-    Socket server = connect_to(host, static_cast<uint16_t>(*port));
+    Socket server = connect_tcp(resolve(host, *port));
     cout << "Conectei em " << host << ":" << *port << endl;
 
     send_message(server, Message{*name, *number});

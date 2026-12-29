@@ -27,8 +27,9 @@ O TCP entrega um fluxo de bytes, sem separar as mensagens, e um `recv` pode traz
 | Arquivo | O que faz |
 |---|---|
 | `server.cpp` e `client.cpp` | os dois programas |
-| `message.hpp` e `message.cpp` | montam e leem a mensagem, e conferem os números digitados |
-| `socket.hpp` e `socket.cpp` | abrem, conectam e fecham o socket; enviam e recebem todos os bytes |
+| `message.hpp` e `message.cpp` | montam e leem a mensagem |
+
+A parte de socket vem da [libs/net](../libs/net), que os labs em C++ compartilham.
 
 ## Como rodar
 

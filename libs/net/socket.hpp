@@ -1,0 +1,77 @@
+#pragma once
+
+#include <chrono>
+#include <cstdint>
+#include <netinet/in.h>
+#include <optional>
+#include <span>
+#include <string>
+#include <string_view>
+
+// Parte comum a todos os tipos de socket. As funções lançam std::system_error
+// quando o sistema devolve erro.
+
+/**
+ * @brief Dono de um socket (RAII).
+ *
+ * O socket fecha sozinho quando a variável sai de escopo, mesmo que uma exceção
+ * interrompa a função no meio. Não pode ser copiado, só movido, para que dois
+ * objetos nunca fechem o mesmo socket.
+ */
+class Socket{
+public:
+  explicit Socket(int fd);
+  ~Socket();
+
+  Socket(Socket&& other) noexcept;
+  Socket& operator=(Socket&& other) noexcept;
+  Socket(const Socket&) = delete;
+  Socket& operator=(const Socket&) = delete;
+
+  /// Número do socket no sistema operacional.
+  [[nodiscard]] int fd() const;
+
+  /// Fecha antes da hora; chamar de novo não faz nada.
+  void close();
+
+private:
+  int fd_;
+};
+
+/// Endereço de um programa na rede: o IP da máquina e a porta.
+struct Address{
+  std::string ip;
+  std::uint16_t port;
+
+  bool operator==(const Address&) const = default;
+};
+
+/// Descobre o endereço a partir de um IP ou de um nome, como "localhost".
+[[nodiscard]] Address resolve(const std::string& host, std::uint16_t port);
+
+/// Escreve o endereço como "ip:porta".
+[[nodiscard]] std::string to_text(const Address& address);
+
+/// Converte para o formato que o sistema usa.
+[[nodiscard]] sockaddr_in to_system(const Address& address);
+
+/// Converte do formato que o sistema usa.
+[[nodiscard]] Address from_system(const sockaddr_in& address);
+
+/// Cria um socket IPv4 do tipo pedido, como SOCK_STREAM ou SOCK_DGRAM.
+[[nodiscard]] Socket open_socket(int type, int protocol = 0);
+
+/// Reserva a porta para este programa, em todas as placas de rede.
+void bind_port(const Socket& socket, std::uint16_t port);
+
+/// Limita o tempo de espera de cada recebimento.
+void set_receive_timeout(const Socket& socket, std::chrono::microseconds timeout);
+
+/// Transforma o errno da última chamada em exceção.
+[[noreturn]] void throw_error(const char* action);
+
+/// Converte o texto inteiro em número; devolve vazio se sobrar qualquer letra.
+[[nodiscard]] std::optional<int> parse_int(std::string_view text);
+
+/// Lê uma porta de minimum até 65535.
+[[nodiscard]] std::optional<std::uint16_t> parse_port(std::string_view text, int minimum = 1);

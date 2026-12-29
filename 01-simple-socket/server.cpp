@@ -13,7 +13,7 @@
 #include <string>
 
 #include "message.hpp"
-#include "socket.hpp"
+#include "socket_tcp.hpp"
 
 using namespace std;
 
@@ -44,7 +44,7 @@ bool serve(const Socket& client, const Message& own){
 }
 
 int main(int argc, char* argv[]){
-  optional<int> port = argc>1 ? parse_port(argv[1]) : 5050;
+  optional<uint16_t> port = argc>1 ? parse_port(argv[1], MIN_PORT) : 5050;
   string name = argc>2 ? argv[2] : "Server of Kayann";
   optional<int> number = argc>3 ? parse_int(argv[3]) : 50;
 
@@ -54,14 +54,14 @@ int main(int argc, char* argv[]){
   }
 
   try{
-    Socket server = listen_on(static_cast<uint16_t>(*port));
+    Socket server = listen_tcp(*port);
     cout << "Esperando clientes na porta " << *port << endl;
 
     bool running = true;
     while(running){
-      string address;
-      Socket client = accept_client(server, address);
-      cout << "\nConectou: " << address << endl;
+      Address address;
+      Socket client = accept_tcp(server, address);
+      cout << "\nConectou: " << to_text(address) << endl;
 
       // Um problema com um cliente não derruba o servidor
       try{
@@ -71,7 +71,7 @@ int main(int argc, char* argv[]){
         cout << "Erro com este cliente: " << error.what() << endl;
       }
       client.close();
-      cout << "Fechei a conexão com " << address << endl;
+      cout << "Fechei a conexão com " << to_text(address) << endl;
     }
 
     server.close();

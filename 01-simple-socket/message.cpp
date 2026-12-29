@@ -1,33 +1,13 @@
 #include "message.hpp"
 
 #include <array>
-#include <charconv>
 #include <stdexcept>
-#include <system_error>
 #include <vector>
 
 using namespace std;
 
 bool is_valid(int number){
   return number>=MIN_NUMBER && number<=MAX_NUMBER;
-}
-
-optional<int> parse_int(string_view text){
-  int value = 0;
-  const char* last = text.data()+text.size();
-  auto [end, error] = from_chars(text.data(), last, value);
-  if(error!=errc() || end!=last){
-    return nullopt;
-  }
-  return value;
-}
-
-optional<int> parse_port(string_view text){
-  optional<int> port = parse_int(text);
-  if(!port || *port<=5000 || *port>65535){
-    return nullopt;
-  }
-  return port;
 }
 
 void send_message(const Socket& socket, const Message& message){
@@ -52,7 +32,7 @@ void send_message(const Socket& socket, const Message& message){
 
 optional<Message> receive_message(const Socket& socket){
   array<uint8_t, 2> header;
-  if(!receive_exactly(socket, header)){
+  if(!receive_all(socket, header)){
     return nullopt;
   }
   size_t size = static_cast<size_t>(header[0]<<8 | header[1]);
@@ -62,7 +42,7 @@ optional<Message> receive_message(const Socket& socket){
 
   // Agora dá para saber quantos bytes faltam: o nome e os 4 do número
   vector<uint8_t> body(size+4);
-  if(!receive_exactly(socket, body)){
+  if(!receive_all(socket, body)){
     return nullopt;
   }
 
