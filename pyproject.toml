@@ -1,0 +1,6 @@
+[project]
+name = "redes-computadores"
+version = "0.1.0"
+description = "Labs de Redes de Computadores em C++ e Python"
+requires-python = ">=3.10"
+dependencies = []
