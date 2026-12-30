@@ -1,0 +1,3 @@
+add_executable(icmp_traceroute traceroute.cpp)
+target_link_libraries(icmp_traceroute PRIVATE net)
+set_target_properties(icmp_traceroute PROPERTIES OUTPUT_NAME traceroute)
