@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <netinet/in.h>
 #include <optional>
@@ -66,6 +67,18 @@ void bind_port(const Socket& socket, std::uint16_t port);
 
 /// Limita o tempo de espera de cada recebimento.
 void set_receive_timeout(const Socket& socket, std::chrono::microseconds timeout);
+
+/// Envia um pacote solto (UDP ou ICMP).
+void send_packet(const Socket& socket, const Address& to, std::span<const std::uint8_t> data);
+
+/**
+ * @brief Espera um pacote e guarda em from o endereço de quem enviou.
+ *
+ * Um pacote maior que o buffer chega cortado.
+ *
+ * @return o tamanho do pacote, ou vazio se o prazo do socket acabou.
+ */
+[[nodiscard]] std::optional<std::size_t> receive_packet(const Socket& socket, std::span<std::uint8_t> buffer, Address& from);
 
 /// Transforma o errno da última chamada em exceção.
 [[noreturn]] void throw_error(const char* action);
