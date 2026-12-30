@@ -7,7 +7,7 @@ Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. 
 | 01 | [Simple Socket](01-simple-socket) | C++ | pronto |
 | 02 | [Web Server](02-web-server) | Python | pronto |
 | 03 | [UDP Pinger](03-udp-pinger) | C++ | pronto |
-| 04 | Web Proxy | Python | a fazer |
+| 04 | [Web Proxy](04-web-proxy) | Python | pronto |
 | 05 | ICMP Ping | C++ | a fazer |
 | 06 | Traceroute | C++ | a fazer |
 | 07 | Reliable Transport | C++ e Python | a fazer |
