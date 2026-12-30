@@ -9,7 +9,7 @@ Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. 
 | 03 | [UDP Pinger](03-udp-pinger) | C++ | pronto |
 | 04 | [Web Proxy](04-web-proxy) | Python | pronto |
 | 05 | [ICMP Ping](05-icmp-ping) | C++ | pronto |
-| 06 | Traceroute | C++ | a fazer |
+| 06 | [Traceroute](06-traceroute) | C++ | pronto |
 | 07 | Reliable Transport | C++ e Python | a fazer |
 | 08 | Distance-Vector | C++ e Python | a fazer |
 | 09 | RAN Scheduler 5G | Python | a fazer |
