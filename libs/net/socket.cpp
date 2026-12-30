@@ -62,6 +62,17 @@ Address resolve(const string& host, uint16_t port){
   return address;
 }
 
+optional<string> find_name(const Address& address){
+  sockaddr_in system = to_system(address);
+  char name[NI_MAXHOST];
+  int status = getnameinfo(reinterpret_cast<sockaddr*>(&system), sizeof(system), name, sizeof(name), nullptr, 0, NI_NAMEREQD);
+  // Alguns servidores de DNS respondem com o próprio IP no lugar do nome
+  if(status!=0 || address.ip==name){
+    return nullopt;
+  }
+  return name;
+}
+
 string to_text(const Address& address){
   return address.ip + ":" + to_string(address.port);
 }

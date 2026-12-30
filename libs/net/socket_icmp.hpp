@@ -25,6 +25,9 @@ struct IcmpMessage{
 /// Abre um socket raw, que recebe todo o ICMP da máquina. Precisa de sudo.
 [[nodiscard]] Socket open_icmp();
 
+/// Define por quantos roteadores os próximos pacotes podem passar, de 1 a 255.
+void set_ttl(const Socket& socket, int ttl);
+
 /// Calcula o checksum da internet. Em um pacote que já tem o checksum, dá 0.
 [[nodiscard]] std::uint16_t checksum(std::span<const std::uint8_t> data);
 
@@ -41,3 +44,6 @@ struct IcmpMessage{
  *         serve para um ping.
  */
 [[nodiscard]] std::optional<IcmpMessage> read_icmp(std::span<const std::uint8_t> packet);
+
+/// Explica uma mensagem de erro, como "host inalcançável".
+[[nodiscard]] std::string describe_error(const IcmpMessage& message);

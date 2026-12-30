@@ -43,6 +43,12 @@ Socket open_icmp(){
   }
 }
 
+void set_ttl(const Socket& socket, int ttl){
+  if(setsockopt(socket.fd(), IPPROTO_IP, IP_TTL, &ttl, sizeof(ttl))==-1){
+    throw_error("setsockopt");
+  }
+}
+
 /* Soma os dados em pedaços de 16 bits, traz de volta para o começo o que passou
    de 16 bits e inverte o resultado. Quem recebe soma tudo de novo, agora com o
    checksum junto: se nada mudou no caminho, a soma dá só bits 1, e invertida, 0.
@@ -94,4 +100,18 @@ optional<IcmpMessage> read_icmp(span<const uint8_t> packet){
   message.sequence = read_u16(icmp, 6);
   message.data.assign(content.begin(), content.end());
   return message;
+}
+
+string describe_error(const IcmpMessage& message){
+  if(message.type==ICMP_TTL_EXPIRED){
+    return "o TTL acabou no caminho";
+  }
+  switch(message.code){
+    case 0: return "rede inalcançável";
+    case 1: return "host inalcançável";
+    case 2: return "protocolo inalcançável";
+    case 3: return "porta inalcançável";
+    case 9: case 10: case 13: return "bloqueado por um firewall";
+    default: return "destino inalcançável, código " + to_string(message.code);
+  }
 }

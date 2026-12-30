@@ -50,6 +50,9 @@ struct Address{
 /// Descobre o endereço a partir de um IP ou de um nome, como "localhost".
 [[nodiscard]] Address resolve(const std::string& host, std::uint16_t port);
 
+/// Descobre o nome de um IP (DNS reverso); devolve vazio se ele não tem nome.
+[[nodiscard]] std::optional<std::string> find_name(const Address& address);
+
 /// Escreve o endereço como "ip:porta".
 [[nodiscard]] std::string to_text(const Address& address);
 

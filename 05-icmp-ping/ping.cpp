@@ -53,20 +53,6 @@ Clock::time_point read_time(const vector<uint8_t>& data){
   return Clock::time_point(chrono::nanoseconds(static_cast<int64_t>(value)));
 }
 
-string describe_error(const IcmpMessage& message){
-  if(message.type==ICMP_TTL_EXPIRED){
-    return "o TTL acabou no caminho";
-  }
-  switch(message.code){
-    case 0: return "rede inalcançável";
-    case 1: return "host inalcançável";
-    case 2: return "protocolo inalcançável";
-    case 3: return "porta inalcançável";
-    case 9: case 10: case 13: return "bloqueado por um firewall";
-    default: return "destino inalcançável, código " + to_string(message.code);
-  }
-}
-
 // Envia um ping e espera a resposta. Retorna o RTT em ms, ou vazio se não houve
 optional<double> ping(const Socket& socket, const Address& target, uint16_t id, uint16_t sequence){
   Clock::time_point start = Clock::now();
