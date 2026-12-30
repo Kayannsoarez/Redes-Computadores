@@ -28,7 +28,7 @@ Precisa de Python 3.10 ou mais novo, sem instalar nada:
 python server.py [porta] [pasta]
 ```
 
-O padrão é a porta 6789 e a pasta `www`. Abra `http://localhost:6789` no navegador. A página de exemplo tem um link para um arquivo que não existe, para ver o 404.
+O padrão é a porta 6789 e a pasta `public`. Abra `http://localhost:6789` no navegador. A página de exemplo tem um link para um arquivo que não existe, para ver o 404.
 
 O cliente é executado em outro terminal:
 
@@ -41,7 +41,7 @@ python client.py localhost 6789 index.html
 Servidor, com o navegador abrindo a página e depois clicando no link:
 
 ```
-Servindo /repo/02-web-server/www em http://localhost:6789
+Servindo /repo/02-web-server/public em http://localhost:6789
 127.0.0.1:56215 'GET / HTTP/1.1' -> 200
 127.0.0.1:56217 'GET /style.css HTTP/1.1' -> 200
 127.0.0.1:56219 'GET /network.svg HTTP/1.1' -> 200

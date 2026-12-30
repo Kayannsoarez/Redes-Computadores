@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 DEFAULT_PORT = 6789
-DEFAULT_ROOT = Path(__file__).parent / 'www'
+DEFAULT_ROOT = Path(__file__).parent / 'public'
 TIMEOUT = 5             # segundos esperando um cliente parado
 MAX_REQUEST = 8192      # um GET comum tem menos de 2 KB
 
