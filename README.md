@@ -13,7 +13,7 @@ Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. 
 | 07 | [Reliable Transport](07-reliable-transport) | C++ e Python | pronto |
 | 08 | [Distance-Vector](08-distance-vector) | C++ e Python | pronto |
 | 09 | [RAN Scheduler 5G](09-ran-scheduler) | Python | pronto |
-| 10 | Video Streaming | Python | a fazer |
+| 10 | [Video Streaming](10-video-streaming) | Python | pronto |
 
 ## Como rodar
 
@@ -28,4 +28,4 @@ Os programas ficam em `build/<pasta do lab>`.
 
 A pasta [libs/net](libs/net) tem as funções de socket que os labs em C++ compartilham: `socket` tem a parte comum, `socket_tcp` a do TCP, `socket_udp` a do UDP e `socket_icmp` a do ICMP.
 
-Os labs em Python precisam do Python 3.10 ou mais novo. Só o lab 09 usa bibliotecas de fora, numpy e matplotlib. O README de cada pasta mostra como rodar.
+Os labs em Python precisam do Python 3.10 ou mais novo. Só dois usam bibliotecas de fora: o lab 09, numpy e matplotlib, e o lab 10, Pillow. O README de cada pasta mostra como rodar.
