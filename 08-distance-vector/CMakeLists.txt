@@ -1,0 +1,3 @@
+add_executable(distance_vector_router router.cpp)
+target_link_libraries(distance_vector_router PRIVATE net)
+set_target_properties(distance_vector_router PROPERTIES OUTPUT_NAME router)
