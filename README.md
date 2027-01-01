@@ -11,7 +11,7 @@ Labs em C++ e Python feitos para estudo da disciplina de Redes de Computadores. 
 | 05 | [ICMP Ping](05-icmp-ping) | C++ | pronto |
 | 06 | [Traceroute](06-traceroute) | C++ | pronto |
 | 07 | [Reliable Transport](07-reliable-transport) | C++ e Python | pronto |
-| 08 | Distance-Vector | C++ e Python | a fazer |
+| 08 | [Distance-Vector](08-distance-vector) | C++ e Python | pronto |
 | 09 | RAN Scheduler 5G | Python | a fazer |
 | 10 | Video Streaming | Python | a fazer |
 
