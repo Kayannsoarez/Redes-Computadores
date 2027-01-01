@@ -1,0 +1,11 @@
+add_library(reliable_transport STATIC packet.cpp alternating_bit.cpp go_back_n.cpp)
+target_include_directories(reliable_transport PUBLIC .)
+target_link_libraries(reliable_transport PUBLIC net)
+
+add_executable(reliable_sender sender.cpp)
+target_link_libraries(reliable_sender PRIVATE reliable_transport)
+set_target_properties(reliable_sender PROPERTIES OUTPUT_NAME sender)
+
+add_executable(reliable_receiver receiver.cpp)
+target_link_libraries(reliable_receiver PRIVATE reliable_transport)
+set_target_properties(reliable_receiver PROPERTIES OUTPUT_NAME receiver)
