@@ -10,15 +10,6 @@ using namespace std;
 constexpr size_t ICMP_HEADER = 8;
 constexpr size_t IP_HEADER = 20; // o menor possível; com opções, chega a 60
 
-static uint16_t read_u16(span<const uint8_t> data, size_t position){
-  return static_cast<uint16_t>(data[position]<<8 | data[position+1]);
-}
-
-static void write_u16(span<uint8_t> data, size_t position, uint16_t value){
-  data[position] = static_cast<uint8_t>(value>>8);
-  data[position+1] = static_cast<uint8_t>(value);
-}
-
 // Tira o cabeçalho IP. Devolve vazio se não for um pacote IPv4 com ICMP dentro
 static span<const uint8_t> skip_ip(span<const uint8_t> packet){
   if(packet.size()<IP_HEADER || packet[0]>>4!=4 || packet[9]!=IPPROTO_ICMP){
@@ -47,24 +38,6 @@ void set_ttl(const Socket& socket, int ttl){
   if(setsockopt(socket.fd(), IPPROTO_IP, IP_TTL, &ttl, sizeof(ttl))==-1){
     throw_error("setsockopt");
   }
-}
-
-/* Soma os dados em pedaços de 16 bits, traz de volta para o começo o que passou
-   de 16 bits e inverte o resultado. Quem recebe soma tudo de novo, agora com o
-   checksum junto: se nada mudou no caminho, a soma dá só bits 1, e invertida, 0.
-*/
-uint16_t checksum(span<const uint8_t> data){
-  uint32_t sum = 0;
-  for(size_t i=0;i+1<data.size();i+=2){
-    sum += read_u16(data, i);
-  }
-  if(data.size()%2==1){
-    sum += static_cast<uint32_t>(data.back()<<8); // completa o último par com zero
-  }
-  while(sum>>16){
-    sum = (sum&0xFFFF)+(sum>>16);
-  }
-  return static_cast<uint16_t>(~sum);
 }
 
 vector<uint8_t> make_echo_request(uint16_t id, uint16_t sequence, span<const uint8_t> data){

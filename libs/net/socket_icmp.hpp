@@ -28,9 +28,6 @@ struct IcmpMessage{
 /// Define por quantos roteadores os próximos pacotes podem passar, de 1 a 255.
 void set_ttl(const Socket& socket, int ttl);
 
-/// Calcula o checksum da internet. Em um pacote que já tem o checksum, dá 0.
-[[nodiscard]] std::uint16_t checksum(std::span<const std::uint8_t> data);
-
 /// Monta um echo request, a pergunta do ping.
 [[nodiscard]] std::vector<std::uint8_t> make_echo_request(std::uint16_t id, std::uint16_t sequence, std::span<const std::uint8_t> data);
 

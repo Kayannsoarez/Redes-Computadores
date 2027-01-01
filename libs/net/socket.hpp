@@ -83,6 +83,15 @@ void send_packet(const Socket& socket, const Address& to, std::span<const std::u
  */
 [[nodiscard]] std::optional<std::size_t> receive_packet(const Socket& socket, std::span<std::uint8_t> buffer, Address& from);
 
+/// Lê um número de 2 bytes em ordem de rede, com o mais significativo primeiro.
+[[nodiscard]] std::uint16_t read_u16(std::span<const std::uint8_t> data, std::size_t position);
+
+/// Escreve um número de 2 bytes em ordem de rede.
+void write_u16(std::span<std::uint8_t> data, std::size_t position, std::uint16_t value);
+
+/// Calcula o checksum da internet. Em um pacote que já tem o checksum, dá 0.
+[[nodiscard]] std::uint16_t checksum(std::span<const std::uint8_t> data);
+
 /// Transforma o errno da última chamada em exceção.
 [[noreturn]] void throw_error(const char* action);
 
